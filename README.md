@@ -1,83 +1,31 @@
-# Linear Clone
+# Issues Management App
 
-A modern project management application built with Next.js, inspired by Linear's sleek design and functionality.
+A course-based issue tracker with sign-in, a dashboard, and issue creation, editing, status, and priority.
 
-![CI](https://github.com/momensalama/Next.js-full-stack-app/workflows/CI/badge.svg)
-## ✨ Features
+Forked from Scott Moss’s [Next.js Fundamentals course repository](https://github.com/Hendrixer/next.js-fundamentals). This fork adds [dashboard rendering and empty-state tests](./app/dashboard/__test__/page.test.tsx) and a [GitHub Actions workflow](./.github/workflows/ci.yml). See the [upstream comparison](https://github.com/momensalama/Next.js-full-stack-app/compare/Hendrixer:main...momensalama:main) for changes to issue forms and dashboard states.
 
-- 🔐 Secure user authentication (sign up, sign in, sign out)
-- 📝 Issue management (create, update, delete)
-- 🎨 Modern UI with Tailwind CSS
-- 📱 Fully responsive design
-- 🔄 Real-time updates
-- 🎯 Project organization and tracking
+## Stack
 
-## 🛠️ Tech Stack
+Next.js App Router, React, TypeScript, Tailwind CSS, Drizzle ORM, PostgreSQL, and JWT-based sessions.
 
-- [Next.js 13+](https://nextjs.org/) with App Router
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/) for styling
-- [Prisma](https://www.prisma.io/) for database ORM
-- [PostgreSQL](https://www.postgresql.org/) for database
-- [NextAuth.js](https://next-auth.js.org/) for authentication
+## Run locally
 
-## 🚀 Getting Started
+Use Node.js 20, npm, and a local or disposable PostgreSQL database.
 
-### Prerequisites
+```sh
+git clone https://github.com/momensalama/Next.js-full-stack-app.git
+cd Next.js-full-stack-app
+npm ci
+cp .env.example .env
+```
 
-- Node.js 18+ and npm/yarn
-- PostgreSQL database (local or [Neon](https://neon.tech/))
-- Git
+Set `DATABASE_URL` and a fresh `JWT_SECRET` in `.env`. Apply the Drizzle schema to your local database.
 
-### Quick Start
+```sh
+npx drizzle-kit push
+npm run dev
+```
 
-1. Clone the repository
+Open [localhost:3000](http://localhost:3000) and create a local test account.
 
-   ```bash
-   git clone https://github.com/yourusername/linear-clone.git
-   cd linear-clone
-   ```
-
-2. Install dependencies
-
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-3. Copy the `.env.example` file to `.env.local` and update the values
-
-   ```bash
-   cp .env.example .env.local
-   ```
-
-4. Set up your database and update the `DATABASE_URL` in `.env.local`
-
-5. Run database migrations
-
-   ```bash
-   npx prisma db push
-   ```
-
-6. Start the development server
-
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-7. Open [http://localhost:3000](http://localhost:3000) in your browser
-
-## Project Structure
-
-- `app/` - Next.js App Router pages and layouts
-- `app/api/` - API routes for authentication and issues
-- `app/components/` - Reusable UI components
-- `lib/` - Utility functions and libraries
-- `prisma/` - Database schema and client
-
-## License
-
-This project is licensed under the MIT License.
+Run `npm test -- --run` for the Vitest suite. The workflow is configured to run lint, tests, and a build on pushes and pull requests to `main`.
